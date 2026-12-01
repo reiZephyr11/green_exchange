@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Create a GreenExchange Account — Households, Collectors &amp; Cities</title>
+<meta name="description" content="Create a GreenExchange account to scan household recyclables, book pickups with nearby waste banks, and earn verified Green Points.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e7f1ec">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+<a class="skip-top" href="#main-signup">Skip to registration form</a>
+
+<div class="auth-shell">
+  <!-- Form column FIRST in DOM & mobile viewports -->
+  <main class="auth-main" id="main-signup">
+    <div class="auth-topbar">
+      <a class="auth-brand" href="index.html">
+        <span class="auth-brand__mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none"><path d="M8 21a9 9 0 0 1 15-7.5" stroke="#9fc3b2" stroke-width="3" stroke-linecap="round"/><path d="M24 11a9 9 0 0 1-15 7.5" stroke="#e7f1ec" stroke-width="3" stroke-linecap="round"/></svg>
+        </span>
+        GreenExchange
+      </a>
+      <p class="auth-switch-link">Already registered? <a href="signin.html">Sign in</a></p>
+    </div>
+
+    <div class="auth-box">
+      <div class="auth-head">
+        <h1>Create a GreenExchange account</h1>
+        <p>Start turning sorted household waste into verified points with zero app install.</p>
+      </div>
+
+      <form id="signup-form" class="auth-form" action="app.html" method="post">
+        <!-- 3 mutually exclusive roles -> visible radio buttons inside fieldset/legend -->
+        <fieldset class="role-fieldset">
+          <legend>Select account role <span class="req-star" aria-hidden="true">*</span></legend>
+          <div class="role-grid">
+            <div class="role-option">
+              <input class="visually-hidden" type="radio" id="role-household" name="role" value="household" checked>
+              <label class="role-card" for="role-household">
+                <strong>Household</strong>
+                <span>AI scan &amp; earn points</span>
+              </label>
+            </div>
+            <div class="role-option">
+              <input class="visually-hidden" type="radio" id="role-collector" name="role" value="collector">
+              <label class="role-card" for="role-collector">
+                <strong>Waste Bank</strong>
+                <span>Collect, weigh &amp; scan QR</span>
+              </label>
+            </div>
+            <div class="role-option">
+              <input class="visually-hidden" type="radio" id="role-gov" name="role" value="gov">
+              <label class="role-card" for="role-gov">
+                <strong>Municipality</strong>
+                <span>Track metrics &amp; CSV</span>
+              </label>
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- Single full-name input with Unicode support -->
+        <div class="field">
+          <label for="full-name">Full name or unit name <span class="req-star" aria-hidden="true">*</span></label>
+          <input
+            class="auth-input"
+            type="text"
+            id="full-name"
+            name="full_name"
+            autocomplete="name"
+            maxlength="100"
+            enterkeyhint="next"
+            required
+            data-error="name-error"
+          >
+          <div id="name-error" class="error-msg">
+            <span class="error-badge" role="img" aria-label="Error">!</span>
+            <span>Enter your full name or waste bank unit name.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address <span class="req-star" aria-hidden="true">*</span></label>
+          <span id="email-hint" class="hint">Format: name@domain.com (used for pickup schedule alerts)</span>
+          <input
+            class="auth-input"
+            type="email"
+            id="email"
+            name="email"
+            autocomplete="username"
+            spellcheck="false"
+            enterkeyhint="next"
+            required
+            aria-describedby="email-hint"
+            data-error="email-error"
+          >
+          <div id="email-error" class="error-msg">
+            <span class="error-badge" role="img" aria-label="Error">!</span>
+            <span>Enter an email address containing @, for example rina@resident.id.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <span class="opt-tag">(optional, for collector coordination)</span></label>
+          <input
+            class="auth-input"
+            type="tel"
+            id="phone"
+            name="phone"
+            autocomplete="tel"
+            inputmode="tel"
+            spellcheck="false"
+            pattern="[0-9+\-\s]{9,16}"
+            enterkeyhint="next"
+            data-error="phone-error"
+          >
+          <div id="phone-error" class="error-msg">
+            <span class="error-badge" role="img" aria-label="Error">!</span>
+            <span>Enter an active 9 to 16 digit phone number.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="district">Default district and city <span class="req-star" aria-hidden="true">*</span></label>
+          <span id="district-hint" class="hint">Sets nearby waste banks and collectors on your map (e.g. Coblong, Bandung)</span>
+          <input
+            class="auth-input"
+            type="text"
+            id="district"
+            name="district"
+            autocomplete="address-level3"
+            value="Coblong, Bandung"
+            enterkeyhint="next"
+            required
+            aria-describedby="district-hint"
+            data-error="district-error"
+          >
+          <div id="district-error" class="error-msg">
+            <span class="error-badge" role="img" aria-label="Error">!</span>
+            <span>Enter your default pickup neighborhood or district.</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="new-password">New password <span class="req-star" aria-hidden="true">*</span></label>
+          <!-- Rules list ABOVE input so mobile keyboards never cover requirements -->
+          <ul id="password-rules" class="rules-list">
+            <li>Min. 8 characters</li>
+            <li>1 uppercase letter</li>
+            <li>1 lowercase letter</li>
+            <li>1 number</li>
+          </ul>
+          <div class="pw-wrap">
+            <input
+              class="auth-input"
+              type="password"
+              id="new-password"
+              name="new-password"
+              autocomplete="new-password"
+              minlength="8"
+              pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+              enterkeyhint="done"
+              required
+              aria-describedby="password-rules"
+              data-error="password-error"
+            >
+            <button
+              type="button"
+              class="pw-toggle"
+              data-pw-toggle="new-password"
+              aria-pressed="false"
+              aria-label="Show password"
+              aria-describedby="pw-warn-signup"
+            >Show</button>
+          </div>
+          <div id="password-error" class="error-msg">
+            <span class="error-badge" role="img" aria-label="Error">!</span>
+            <span>Password requires at least 8 characters, an uppercase letter, a lowercase letter, and a number.</span>
+          </div>
+          <span id="pw-warn-signup" class="visually-hidden">Warning: this displays your password in plain text on screen.</span>
+        </div>
+
+        <button type="submit" class="auth-submit">Create GreenExchange account</button>
+        <p id="signup-status" class="auth-status" role="status"></p>
+      </form>
+
+      <div class="auth-divider"><span>or sign up with</span></div>
+
+      <button type="button" class="federated-btn" data-google-auth>
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+          <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+        </svg>
+        Sign up with Google
+      </button>
+    </div>
+
+    <footer class="auth-foot">
+      <span>&copy; 2026 GreenExchange</span>
+      <span><a href="index.html">Home</a> &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></span>
+    </footer>
+  </main>
+
+  <!-- Right Panel: Onboarding summary by role -->
+  <aside class="auth-aside" aria-label="Account benefits by role">
+    <div>
+      <span class="aside-kicker">One Urban Recycling Loop</span>
+      <h2 class="aside-headline">Replace paper passbooks with instant digital weigh-ins.</h2>
+      <p class="aside-sub">New Household accounts receive 500 starter Green Points upon completing their first AI waste scan.</p>
+    </div>
+
+    <div class="rate-ledger">
+      <div class="rate-ledger__head">
+        <span>MVP web workspace scope</span>
+        <span>Status</span>
+      </div>
+      <ul class="rate-ledger__rows">
+        <li><span>Camera waste scanner + manual override</span><code>FR-2 Active</code></li>
+        <li><span>Collector map &amp; pickup/drop-off slots</span><code>FR-3 Active</code></li>
+        <li><span>Single-use QR anti-duplicate tickets</span><code>FR-4 Active</code></li>
+        <li><span>E-wallet &amp; utility bill reward catalog</span><code>FR-5 Active</code></li>
+        <li><span>District tonnage charts &amp; CSV export</span><code>FR-6 Active</code></li>
+      </ul>
+    </div>
+
+    <div class="palette-bar">
+      <span>Encrypted location data &amp; role-based access</span>
+      <div class="palette-dots" aria-hidden="true">
+        <span style="background:#022e24"></span>
+        <span style="background:#1f4d3a"></span>
+        <span style="background:#4f8f75"></span>
+        <span style="background:#9fc3b2"></span>
+        <span style="background:#e7f1ec"></span>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script type="module" src="js/auth.js"></script>
+</body>
+</html>

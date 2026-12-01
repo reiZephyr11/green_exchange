@@ -1,0 +1,21 @@
+{
+  "name": "greenexchange",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "db:test": "node -r dotenv/config -e \"require('./database').testConnection().then(console.log).catch((error) => { console.error(error); process.exit(1); })\"",
+    "db:init": "node -r dotenv/config -e \"require('./database').initDatabase().then(() => console.log('Database initialized')).catch((error) => { console.error(error); process.exit(1); })\""
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.2",
+    "bcryptjs": "^3.0.2",
+    "dotenv": "^16.4.7",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

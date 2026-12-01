@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GreenExchange: household recycling incentives for urban neighborhoods</title>
+<meta name="description" content="Scan household recyclables in your browser, book a pickup with a nearby waste bank, and turn verified weight into e-wallet balance or utility bill credits.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GreenExchange">
+<meta property="og:title" content="GreenExchange: household recycling incentives for urban neighborhoods">
+<meta property="og:description" content="Connect urban households, community waste banks, independent collectors, and city agencies in one browser-based recycling loop.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e7f1ec">
+<!-- <link rel="canonical" href="https://[client-domain]/"> -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<style>
+:root {
+  --p-bg: #e7f1ec; --p-surface: #dbe8e1; --p-ink: #0f2f24; --p-muted: #355a4a;
+  --p-accent: #1f4d3a; --p-accent-ink: #e7f1ec; --p-action: #1f4d3a; --p-action-ink: #e7f1ec;
+  --p-inv-bg: #0f2f24; --p-inv-surface: #1d3b30; --p-inv-ink: #e7f1ec; --p-inv-muted: #96a89f;
+  --p-inv-accent: #e7f1ec; --p-inv-accent-ink: #0f2f24; --p-inv-action: #e7f1ec; --p-inv-action-ink: #0f2f24;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --ly-scale: 0.80;
+  /* Botanical palette tokens from client reference */
+  --gx-deep-forest: #0f2f24;
+  --gx-moss-shadow: #1f4d3a;
+  --gx-eucalyptus: #4f8f75;
+  --gx-sage-mist: #9fc3b2;
+  --gx-pale-lichen: #e7f1ec;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/window/fragment.css">
+<link rel="stylesheet" href="assets/ui/chat/fragment.css">
+<link rel="stylesheet" href="assets/ui/checklist/fragment.css">
+<link rel="stylesheet" href="assets/ui/calendar/fragment.css">
+<link rel="stylesheet" href="assets/ui/notify/fragment.css">
+<link rel="stylesheet" href="assets/ui/stat/fragment.css">
+<link rel="stylesheet" href="assets/diagrams/diagram.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<style>
+  /* Menu card panel height */
+  .nav__menu .menu-card .panel { --p-h: 164px; }
+  /* App-frame two-pane workspace (sections-library.md app-frame) */
+  .app.ui { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); flex: 1 1 440px; min-height: 440px; margin-top: var(--s-7); background: var(--u-bg); border: 1px solid var(--u-border); border-radius: var(--u-r); box-shadow: var(--u-shadow); }
+  .app > .app__pane { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+  .app > .app__pane + .app__pane { border-left: 1px solid var(--u-line); }
+  .app > .app__pane > .ui-panel { width: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .app > .app__pane::after { content: ""; position: absolute; inset: auto 0 0 0; height: 64px; background: linear-gradient(transparent, var(--u-bg)); pointer-events: none; }
+  @media (min-width: 1024px) and (max-width: 1279px) { .app.ui { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); min-height: 380px; flex-basis: 380px; } }
+  @media (max-width: 1023px) {
+    .app.ui { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-height: 520px; }
+    .app > .app__pane--list { max-height: 252px; }
+    .app > .app__pane--list::after { display: none; }
+    .app .ui-win__side { display: none; }
+    .app .ui-win__body { grid-template-columns: minmax(0, 1fr); }
+    .app > .app__pane + .app__pane { border-left: 0; border-top: 1px solid var(--u-line); }
+  }
+  @media (max-width: 639px) {
+    .app.ui { grid-template-rows: minmax(0, 1fr); min-height: 460px; }
+    .app > .app__pane--list { display: none; }
+    .app > .app__pane + .app__pane { border-top: 0; }
+  }
+  /* Features 2x2 panel height */
+  #features .panel { --p-h: 280px; }
+  #features .dg { min-height: 0; height: 100%; }
+  @media (min-width: 1024px) and (max-width: 1279px) {
+    #features { --head-gap: 24px; }
+    #features .panel { --p-h: 136px; min-height: 0; height: var(--p-h); flex: 0 0 var(--p-h); }
+  }
+  @media (min-width: 640px) and (max-width: 1023px) {
+    #features { --h: 2; }
+    #features .panel { --p-h: 210px; min-height: 0; height: var(--p-h); }
+  }
+  @media (max-width: 639px) {
+    #features .panel { --p-h: 84px; min-height: 0; height: var(--p-h); flex: 0 0 var(--p-h); }
+    #features .panel:has(> .dg) { --p-h: 224px; height: 224px; flex: 0 0 224px; }
+    #features .stage { --fade-h: 32px; }
+    main > #flow[data-moment="pinned-chapters"]:not(.is-live) { min-height: 200vh; min-height: 200lvh; }
+    #flow .mo-pc__steps { gap: 106px; }
+  }
+  /* Close word responsive sizing & short-viewport protection */
+  .close--word .close__word { font-size: clamp(44px, 10.6vw, 152px); line-height: 0.94; letter-spacing: -0.04em; margin-top: var(--s-5); padding-bottom: 0.2em; }
+  footer.closing { height: auto; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+  footer.closing > .wrap { height: auto; flex: 1 0 auto; grid-template-rows: 1fr auto; }
+  footer.closing .closing__cta { min-height: auto; }
+  @media (max-height: 760px) and (min-width: 640px) {
+    .close--word .close__word { font-size: clamp(44px, 8.4vw, 120px); }
+  }
+  /* Pinned-chapters drawn UI windows */
+  #flow .mo-pc__visual--lit { background: #cfe0d7; border: 1px solid rgb(15 47 36 / 0.12); }
+  #flow .mo-pc__visual--lit > .ui { width: min(100%, 420px); }
+  /* Tabs-tour fixed frame height so switching tabs never resizes */
+  #roles .frame--split { min-height: 460px; background: #9fc3b2; }
+  @media (max-width: 639px) { #roles .frame--split { min-height: 320px; } }
+  .hero__media > .ly-float { position: absolute; left: var(--s-5); bottom: var(--s-5); }
+</style>
+</head>
+<body>
+<!-- type: software
+     deal: brand palette (#e7f1ec Pale Lichen ground, #0f2f24 Deep Forest ink, #1f4d3a Moss Shadow action, #4f8f75 Eucalyptus & #9fc3b2 Sage Mist accents), pairing urbanist (Urbanist + DM Mono), hero split (bg-mist, gradient-mesh), nav nav-mega, close close-word, footer footer-columns, rhythm dark-band, buttons arrow, mark arc, grounds bg-mist + bg-band, card ground grain-gradient
+     moments: pinned-chapters in #flow -->
+
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to main content</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>GreenExchange</a>
+    <nav class="nav__links" aria-label="Primary">
+      <div class="nav__item">
+        <a class="nav__link" href="#platform">Product <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav__menu">
+          <div class="wrap grid">
+            <div class="menu-col span-3">
+              <p class="t-label">Households</p>
+              <a href="#platform">AI waste scanner<span>Classify 6 household material types</span></a>
+              <a href="#flow">Collector map<span>Book nearby pickup or drop-off slots</span></a>
+              <a href="#features">Green Points wallet<span>Redeem for e-wallets and utility bills</span></a>
+            </div>
+            <div class="menu-col span-3">
+              <p class="t-label">Collectors &amp; cities</p>
+              <a href="#features">QR weigh-in check<span>Prevent duplicate claims at pickup</span></a>
+              <a href="#roles">Digital waste ledger<span>Replace paper passbooks in the field</span></a>
+              <a href="#roles">District CSV reports<span>Verified tonnage across neighborhoods</span></a>
+            </div>
+            <a class="menu-card span-3 start-10" href="app.html">
+              <div class="panel">
+                <div class="stage stage--fade-br">
+                  <div class="at-corner" style="--ax:18px;--ay:18px">
+                    <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
+                      <div class="ui-checks__head"><div class="ui-title">Interactive Web MVP</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 roles</div></div>
+                      <div class="ui-checks__bar"><i data-checks-bar style="--k:0.8"></i></div>
+                      <ul class="ui-checks__list">
+                        <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Browser camera &amp; upload</span></li>
+                        <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">QR tickets &amp; CSV export</span></li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <span class="t-card">Open web workspace</span>
+              <span class="t-small">Runs in the browser with zero install</span>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="nav__item"><a class="nav__link" href="#flow">Flow</a></div>
+      <div class="nav__item"><a class="nav__link" href="#features">Features</a></div>
+      <div class="nav__item"><a class="nav__link" href="#roles">Roles</a></div>
+      <div class="nav__item"><a class="nav__link" href="#faq">FAQ</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="signin.html">Sign in</a>
+      <a class="btn btn--primary" href="signup.html">Start recycling<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- SCREEN 1: HERO (split, bg-mist, gradient-mesh live ground) -->
+  <section class="hero hero--split bg-mist" data-enter aria-labelledby="hero-h">
+    <div class="wrap">
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text span-5">
+          <p class="hero__kicker"><span class="dot" aria-hidden="true"></span>34 million tons of annual waste in Indonesia¹</p>
+          <h1 id="hero-h">Household recycling that pays back</h1>
+          <p class="hero__lead">Photograph sorted waste in your browser, schedule a pickup with a neighborhood waste bank, and turn verified weight into e-wallet credit or utility bill discounts.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="signup.html">Start recycling<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+            <a class="btn btn--secondary" href="app.html">Try web workspace</a>
+          </div>
+        </div>
+        <div class="hero__media frame span-6 start-7" data-fx="gradient-mesh" data-fx-palette='{"bg":"#9fc3b2","surface":"#cfe0d7","ink":"#0f2f24","accent":"#1f4d3a"}' data-fx-params='{"speed":0.16}' role="img" aria-label="GreenExchange web window showing PET plastic classification and scheduled waste bank pickups">
+          <div class="stage stage--fade-br">
+            <div class="at-corner to-edge" style="--ax:40px;--ay:44px;--ay-sm:20px">
+              <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="Scheduled" data-work="Weighed" data-done="Done">
+                <div class="ui-win__bar">
+                  <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-win__crumb">Pickups <i>/</i> <b>Today</b></span>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Find</span><span class="ui-kbd">/</span></span>
+                </div>
+                <div class="ui-win__body">
+                  <nav class="ui-win__side" aria-hidden="true">
+                    <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Active<em>12</em></span>
+                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Pickup<em>5</em></span>
+                    <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Done</span>
+                    <span class="ui-win__label">Materials</span>
+                    <span class="ui-win__nav"><span class="ui-win__hash">#</span>PET Plastic</span>
+                    <span class="ui-win__nav"><span class="ui-win__hash">#</span>Cardboard</span>
+                  </nav>
+                  <div class="ui-win__main">
+                    <div class="ui-win__cols" aria-hidden="true"><span>Household</span><span>Material</span><span>Status</span><span>Points</span></div>
+                    <ul class="ui-win__rows">
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">RN</span><span class="ui-win__who">Rina Nuryanti</span><span class="ui-win__sub">Clear PET bottles · 4.2 kg</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">+1,680</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">BS</span><span class="ui-win__who">Budi Santoso</span><span class="ui-win__sub">Dry folded cardboard · 6.5 kg</span><span class="ui-win__st" data-st>Scheduled</span><span class="ui-win__age">+1,430</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">DW</span><span class="ui-win__who">Dewi Wulandari</span><span class="ui-win__sub">Aluminum drink cans · 2.1 kg</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">+1,365</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">AP</span><span class="ui-win__who">Agus Pratama</span><span class="ui-win__sub">Clear glass jars · 5.0 kg</span><span class="ui-win__st is-you" data-st>Confirmed</span><span class="ui-win__age">+900</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SR</span><span class="ui-win__who">Siti Rahma</span><span class="ui-win__sub">Office paper stack · 3.8 kg</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">+950</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">HK</span><span class="ui-win__who">Hendra Kusuma</span><span class="ui-win__sub">Batteries &amp; e-waste · Drop-off</span><span class="ui-win__st" data-st>Scheduled</span><span class="ui-win__age">+620</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LM</span><span class="ui-win__who">Lestari Mulyani</span><span class="ui-win__sub">HDPE jugs &amp; caps · 3.4 kg</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">+1,020</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">YP</span><span class="ui-win__who">Yudi Permana</span><span class="ui-win__sub">Sorted kitchen organics · 5.0 kg</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">+450</span></li>
+                      <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">NA</span><span class="ui-win__who">Nadia Anggraini</span><span class="ui-win__sub">Tin tins &amp; scrap metal · 2.8 kg</span><span class="ui-win__st" data-st>Scheduled</span><span class="ui-win__age">+1,820</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="ly-float">
+            <div class="ly-float__row"><span>QR Ticket #GX-408</span><span>4.2 kg PET</span></div>
+            <div class="ly-float__title">Melati Waste Bank · +1,680 Green Points</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: APP-FRAME (product whole across .wrap) -->
+  <section class="section ground-surface" id="platform" aria-labelledby="platform-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 class="span-5" id="platform-h">One recycling workspace from photo scan to ledger</h2>
+        <div class="span-6 start-7 stack-3">
+          <p>Households scan sorted items and lock a pickup window, while local waste banks record scale weights without paper passbooks.</p>
+          <p><a class="link" href="app.html">Open interactive workspace</a></p>
+        </div>
+      </div>
+      <div class="ui app fill" role="img" aria-label="GreenExchange web workspace: collector queue on the left and Gemini Vision waste scanner on the right" data-ui-pause-host>
+        <div class="app__pane app__pane--list">
+          <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="Scheduled" data-work="Confirmed" data-done="Done">
+            <div class="ui-win__bar">
+              <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="ui-win__crumb">Citarum Hub <i>/</i> <b>Queue</b></span>
+              <span class="ui-spacer"></span>
+              <span class="ui-win__search" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg><span class="ui-win__ph">Find</span><span class="ui-kbd">/</span></span>
+            </div>
+            <div class="ui-win__body">
+              <nav class="ui-win__side" aria-hidden="true">
+                <span class="ui-win__nav is-on"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M2.5 9h3l1 1.5h3l1-1.5h3"/><path d="M2.5 9 4 3.5h8L13.5 9v3.5h-11z"/></svg>Inbox<em>9</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg>Pickup<em>6</em></span>
+                <span class="ui-win__nav"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg>Drop-off<em>3</em></span>
+                <span class="ui-win__label">Streams</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Plastics</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Paper</span>
+                <span class="ui-win__nav"><span class="ui-win__hash">#</span>Metals</span>
+              </nav>
+              <div class="ui-win__main">
+                <div class="ui-win__cols" aria-hidden="true"><span>Household</span><span>Batch details</span><span>Status</span><span>Slot</span></div>
+                <ul class="ui-win__rows">
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">RN</span><span class="ui-win__who">Rina Nuryanti</span><span class="ui-win__sub">PET bottles &amp; HDPE caps · #GX-408</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">09:15</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">BS</span><span class="ui-win__who">Budi Santoso</span><span class="ui-win__sub">Folded parcel boxes · #GX-409</span><span class="ui-win__st is-you" data-st>Confirmed</span><span class="ui-win__age">10:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">DW</span><span class="ui-win__who">Dewi Wulandari</span><span class="ui-win__sub">Rinsed drink cans · #GX-410</span><span class="ui-win__st" data-st>Scheduled</span><span class="ui-win__age">10:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">AP</span><span class="ui-win__who">Agus Pratama</span><span class="ui-win__sub">Clear glass jars · #GX-411</span><span class="ui-win__st" data-st>Scheduled</span><span class="ui-win__age">11:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="5">SR</span><span class="ui-win__who">Siti Rahma</span><span class="ui-win__sub">Books &amp; newsprint · #GX-412</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">11:30</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="2">HK</span><span class="ui-win__who">Hendra Kusuma</span><span class="ui-win__sub">Small household e-waste · #GX-413</span><span class="ui-win__st is-you" data-st>Confirmed</span><span class="ui-win__age">13:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="3">LM</span><span class="ui-win__who">Lestari Mulyani</span><span class="ui-win__sub">HDPE jugs &amp; bottles · #GX-414</span><span class="ui-win__st" data-st>Scheduled</span><span class="ui-win__age">14:00</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="4">YP</span><span class="ui-win__who">Yudi Permana</span><span class="ui-win__sub">Kitchen compost bin · #GX-415</span><span class="ui-win__st is-done" data-st>Done</span><span class="ui-win__age">14:45</span></li>
+                  <li class="ui-win__row" data-row><span class="ui-avatar" data-tone="1">NA</span><span class="ui-win__who">Nadia Anggraini</span><span class="ui-win__sub">Biscuit tins &amp; steel · #GX-416</span><span class="ui-win__st" data-st>Scheduled</span><span class="ui-win__age">15:30</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="app__pane app__pane--open" data-ui-loop>
+          <div class="ui ui-panel ui-chat" data-ui="chat">
+            <div class="ui-head">
+              <span class="ui-agent" aria-hidden="true"></span>
+              <div class="ui-title">AI Waste Classifier</div>
+              <span class="ui-chat__online">Gemini Vision</span>
+              <span class="ui-spacer"></span>
+            </div>
+            <div class="ui-chat__body">
+              <div class="ui-chat__day">Batch #GX-408 · Browser Camera</div>
+              <div class="ui-msg ui-msg--me" data-chat-q>
+                <span class="ui-msg__text">Photo uploaded: 18 water bottles and 1 bundle of dry shipping boxes. What is the point estimate?</span>
+              </div>
+              <div class="ui-msg ui-msg--bot" data-chat-a>
+                <span class="ui-agent ui-msg__av" aria-hidden="true"></span>
+                <span class="ui-msg__col">
+                  <span class="ui-chat__typing" aria-hidden="true"><i></i><i></i><i></i></span>
+                  <span class="ui-chat__answer">Detected <b>Clear PET Plastic (94% confidence)</b> and <b>Dry Cardboard (91%)</b>. Peel off shrink labels, empty remaining liquid, and flatten bottles for an estimated <b>1,680 Green Points</b> at weigh-in.</span>
+                  <span class="ui-chat__srcs">
+                    <span class="ui-chat__src"><img data-icon="gemini" src="assets/icons/gemini.svg" alt="" width="14" height="14" loading="lazy" decoding="async">400 pts/kg PET</span>
+                    <span class="ui-chat__src"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 2.5h5l3 3v8H4z"/><path d="M9 2.5v3h3"/></svg>Manual override ready</span>
+                  </span>
+                </span>
+              </div>
+              <div class="ui-msg ui-msg--me">
+                <span class="ui-msg__text">Book an afternoon pickup with Citarum Waste Bank.</span>
+              </div>
+            </div>
+            <div class="ui-chat__input">
+              <span class="ui-chat__ph">Upload a waste photo or pick a material manually</span>
+              <span class="ui-chat__send" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3.5M3.8 7.5 8 3.3l4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENS 3-4: PINNED-CHAPTERS MOMENT (Core User Flow, PRD Section 6) -->
+  <section class="section" id="flow" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="flow-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="flow-h">Five recycling stages reduced to 3 steps</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>1. Scan waste from your phone browser</h3>
+            <p>Point your browser camera at plastic, paper, metal, glass, organics, or household e-waste. When items are mixed, switch the category manually.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Sorting preparation checklist from AI waste recognition">
+              <div class="ui ui-panel ui-checks" data-ui="checklist" data-ui-still>
+                <div class="ui-checks__head"><div class="ui-title">PET sorting prep guide</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4 of 4</div></div>
+                <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+                <ul class="ui-checks__list">
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Empty and rinse leftover liquids</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Separate HDPE bottle caps by color</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Remove plastic shrink sleeves</span></li>
+                  <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Flatten bottles before bagging</span></li>
+                </ul>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>2. Book a neighborhood pickup or drop-off</h3>
+            <p>Find active community waste banks and independent collectors around your district, then lock a morning or afternoon slot.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Calendar showing waste bank pickup windows">
+              <div class="ui ui-panel ui-calendar" data-ui="calendar" data-ui-still data-start="14" data-end="16" data-month="Nov">
+                <div class="ui-cal__head">
+                  <div class="ui-cal__month">November <span>2026</span></div>
+                  <span class="ui-spacer"></span>
+                  <span class="ui-chip ui-chip--plain ui-chip--ink" data-cal-range>AM &amp; PM Slots</span>
+                </div>
+                <div class="ui-cal__dow" aria-hidden="true"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
+                <div class="ui-cal__days">
+                  <span class="ui-cal__d is-out"><b>26</b></span><span class="ui-cal__d is-out"><b>27</b></span><span class="ui-cal__d is-out"><b>28</b></span><span class="ui-cal__d is-out"><b>29</b></span><span class="ui-cal__d is-out"><b>30</b></span><span class="ui-cal__d is-out"><b>31</b></span><span class="ui-cal__d" data-d="1"><b>1</b></span>
+                  <span class="ui-cal__d" data-d="2"><b>2</b></span><span class="ui-cal__d" data-d="3"><b>3</b></span><span class="ui-cal__d" data-d="4"><b>4</b></span><span class="ui-cal__d" data-d="5"><b>5</b></span><span class="ui-cal__d" data-d="6"><b>6</b></span><span class="ui-cal__d" data-d="7"><b>7</b></span><span class="ui-cal__d" data-d="8"><b>8</b></span>
+                  <span class="ui-cal__d" data-d="9"><b>9</b></span><span class="ui-cal__d" data-d="10"><b>10</b></span><span class="ui-cal__d" data-d="11"><b>11</b></span><span class="ui-cal__d is-today" data-d="12"><b>12</b></span><span class="ui-cal__d" data-d="13"><b>13</b></span><span class="ui-cal__d is-start" data-d="14"><b>14</b></span><span class="ui-cal__d is-in" data-d="15"><b>15</b></span>
+                  <span class="ui-cal__d is-end" data-d="16"><b>16</b></span><span class="ui-cal__d" data-d="17"><b>17</b></span><span class="ui-cal__d" data-d="18"><b>18</b></span><span class="ui-cal__d" data-d="19"><b>19</b></span><span class="ui-cal__d" data-d="20"><b>20</b></span><span class="ui-cal__d is-mark" data-d="21"><b>21</b></span><span class="ui-cal__d" data-d="22"><b>22</b></span>
+                </div>
+                <div class="ui-cal__events">
+                  <div class="ui-cal__ev" data-ev="14"><span class="ui-cal__date"><b>14</b><i>Nov</i></span><span class="ui-cal__evtext"><span class="ui-cal__evtitle">Coblong Route Pickup (09:00–11:00)</span><span class="ui-cal__evsub">Citarum Waste Bank · Est. 25 min</span></span></div>
+                  <div class="ui-cal__ev" data-ev="21"><span class="ui-cal__date"><b>21</b><i>Nov</i></span><span class="ui-cal__evtext"><span class="ui-cal__evtitle">Saturday Clean Drop-off (08:00–14:00)</span><span class="ui-cal__evsub">East Dago Collector Point</span></span></div>
+                </div>
+              </div>
+            </figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>3. Weigh with 1 QR code and cash out</h3>
+            <p>The collector weighs your sorted bag and scans your single-use QR ticket. Green Points post right away for e-wallets or utility bills.</p>
+            <figure class="mo-pc__visual mo-pc__visual--lit" role="img" aria-label="Notifications showing QR verification and Green Points payouts">
+              <div class="ui ui-notify" data-ui="notify" data-ui-still>
+                <ul class="ui-notify__list" data-notify-list>
+                  <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">QR Ticket #GX-408 verified<time>just now</time></span><span class="ui-note__body">4.2 kg Clear PET · +1,680 Green Points</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Receipt</span></li>
+                  <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="2">GP</span><span class="ui-note__text"><span class="ui-note__title">GoPay IDR 20,000 payout<time>6m ago</time></span><span class="ui-note__body">2,000 points redeemed · Completed</span></span></li>
+                  <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">PLN IDR 20,000 power token<time>yesterday</time></span><span class="ui-note__body">20-digit token saved to account</span></span></li>
+                </ul>
+              </div>
+            </figure>
+          </li>
+        </ol>
+      </div>
+      <div class="mo-pc__visuals frame"></div>
+    </div>
+  </section>
+
+  <!-- SCREENS 5-6: FEATURES 2x2 (.g2, grain-gradient card panels) -->
+  <section class="section g2" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="group">
+        <div class="section-head">
+          <h2 id="features-h">Count every kilogram at the scale. <span class="muted">Keep household incentives transparent across the city.</span></h2>
+        </div>
+        <div class="grid">
+          <article class="card card--row card--open span-6">
+            <h3>Score 6 material classes by verified weight</h3>
+            <p>Points multiply actual scale weight by each material rate the moment a collector confirms your handoff.</p>
+            <div class="panel" data-fx="grain-gradient" data-fx-seed="17" data-fx-palette='{"bg":"#b8d2c5","surface":"#dceae2","ink":"#0f2f24","accent":"#1f4d3a"}' data-fx-params='{"drift":0,"grainMotion":0}'>
+              <div class="dg" data-diagram>
+                <script type="application/json">
+                  {
+                    "layout": "hub",
+                    "alt": "GreenExchange connects Gemini AI waste recognition, Google Maps collector routing, QR ticket verification, and the Green Points wallet.",
+                    "center": { "label": "GreenExchange", "icon": "ui:leaf" },
+                    "spokes": [
+                      { "label": "Gemini AI", "icon": "gemini" },
+                      { "label": "Google Maps", "icon": "google-maps" },
+                      { "label": "QR Ticket", "icon": "ui:qr-code" },
+                      { "label": "Green Points", "icon": "ui:wallet" }
+                    ]
+                  }
+                </script>
+              </div>
+            </div>
+          </article>
+          <article class="card card--row card--open span-6">
+            <h3>Block duplicate claims with 1 QR ticket</h3>
+            <p>Every pickup booking issues one unique transaction QR code tracked through scheduled, confirmed, and completed states.</p>
+            <div class="panel" data-fx="grain-gradient" data-fx-seed="29" data-fx-palette='{"bg":"#c3d9ce","surface":"#e1ede7","ink":"#0f2f24","accent":"#4f8f75"}' data-fx-params='{"drift":0,"grainMotion":0}'>
+              <div class="stage stage--fade-b">
+                <div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 210px);--ay-sm:24px" data-ui-still>
+                  <div class="ui ui-panel ui-checks" data-ui="checklist">
+                    <div class="ui-checks__head"><div class="ui-title">Ticket #GX-409 lifecycle</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>3 of 3</div></div>
+                    <div class="ui-checks__bar"><i data-checks-bar style="--k:1"></i></div>
+                    <ul class="ui-checks__list">
+                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Scheduled by household (6.5 kg est.)</span></li>
+                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Confirmed on morning collector route</span></li>
+                      <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Completed · QR scanned at 6.8 kg</span></li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+      <div class="grid">
+        <article class="card card--row card--open span-6">
+          <h3>Redeem household incentives for utility bills</h3>
+          <p>Residents audit every point earned or spent and trade balances for e-wallet payouts, electricity tokens, or local groceries.</p>
+          <div class="panel" data-fx="grain-gradient" data-fx-seed="43" data-fx-palette='{"bg":"#b4cec0","surface":"#d9e8e0","ink":"#0f2f24","accent":"#1f4d3a"}' data-fx-params='{"drift":0,"grainMotion":0}'>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit" style="--fit-max:380px;--ax:max(24px, 50% - 190px);--ay:calc(100% - 200px);--ay-sm:24px" data-ui-still>
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">DANA IDR 25,000 credit<time>Completed</time></span><span class="ui-note__body">2,500 Green Points · #RD-112</span></span></li>
+                    <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="3">PL</span><span class="ui-note__text"><span class="ui-note__title">PLN electricity bill credit<time>Pending</time></span><span class="ui-note__body">5,000 Green Points · #RD-118</span></span></li>
+                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Neighborhood co-op voucher<time>Completed</time></span><span class="ui-note__body">1,500 Green Points · #RD-104</span></span></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+        <article class="card card--row card--open span-6">
+          <h3>Export 30 days of neighborhood tonnage</h3>
+          <p>Waste bank partners and municipal agencies review verified tonnage by district and download clean CSV reports.</p>
+          <div class="panel" data-fx="grain-gradient" data-fx-seed="61" data-fx-palette='{"bg":"#bfd7ca","surface":"#dfece5","ink":"#0f2f24","accent":"#4f8f75"}' data-fx-params='{"drift":0,"grainMotion":0}'>
+            <div class="stage stage--fade-b">
+              <div class="at-rise fit to-edge" style="--fit-max:400px;--ax:max(24px, 50% - 200px);--ay:44px;--ay-sm:20px" data-ui-still>
+                <div class="ui ui-panel ui-stat" data-ui="stat" data-from="1420" data-to="1840" data-suffix=" kg" data-ui-opts='{"fill":true}'>
+                  <div class="ui-stat__head">
+                    <div class="ui-stat__top">
+                      <span class="ui-stat__label">QR-verified waste · Pilot area</span>
+                      <span class="ui-stat__range">30 days<svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 6.5 3.5 3.5 3.5-3.5"/></svg></span>
+                    </div>
+                    <div class="ui-stat__line">
+                      <span class="ui-stat__num" data-stat-num>1,840 kg</span>
+                      <span class="ui-chip ui-chip--plain ui-stat__delta">CSV ready</span>
+                      <span class="ui-stat__sub">6 active waste banks</span>
+                    </div>
+                  </div>
+                  <div class="ui-stat__chart">
+                    <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                      <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                      <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                      <g class="ui-stat__bars"><rect rx="3" x="0.00" y="58.0" width="21.14" height="62.0"/><rect rx="3" x="29.14" y="52.0" width="21.14" height="68.0"/><rect rx="3" x="58.29" y="49.0" width="21.14" height="71.0"/><rect rx="3" x="87.43" y="44.0" width="21.14" height="76.0"/><rect rx="3" x="116.57" y="46.0" width="21.14" height="74.0"/><rect rx="3" x="145.71" y="39.0" width="21.14" height="81.0"/><rect rx="3" x="174.86" y="36.0" width="21.14" height="84.0"/><rect rx="3" x="204.00" y="32.0" width="21.14" height="88.0"/><rect rx="3" x="233.14" y="34.0" width="21.14" height="86.0"/><rect rx="3" x="262.29" y="27.0" width="21.14" height="93.0"/><rect rx="3" x="291.43" y="25.0" width="21.14" height="95.0"/><rect rx="3" x="320.57" y="22.0" width="21.14" height="98.0"/><rect rx="3" x="349.71" y="19.0" width="21.14" height="101.0"/><rect rx="3" x="378.86" y="14.0" width="21.14" height="106.0"/></g>
+                    </svg>
+                    <div class="ui-stat__axis" aria-hidden="true"><span>Wk 1</span><span>Wk 2</span><span>Today</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 7: DARK BAND (Deep Forest #0f2f24) TABS-TOUR FOR 3 ROLES -->
+  <section class="section ground-inverse" id="roles" aria-labelledby="roles-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-5">
+        <div class="section-head">
+          <h2 id="roles-h">3 roles in one browser app. <span class="muted">No app store download required.</span></h2>
+        </div>
+        <div class="tabs" role="tablist" aria-label="GreenExchange account roles">
+          <button class="tab" type="button" role="tab" id="t-household" aria-selected="true" aria-controls="p-household s-household">Sort at home</button>
+          <button class="tab" type="button" role="tab" id="t-collector" aria-selected="false" aria-controls="p-collector s-collector" tabindex="-1">Weigh as collector</button>
+          <button class="tab" type="button" role="tab" id="t-city" aria-selected="false" aria-controls="p-city s-city" tabindex="-1">Track city data</button>
+        </div>
+        <div id="p-household" role="tabpanel" aria-labelledby="t-household" class="stack-3">
+          <p>Households scan waste categories in the mobile browser, store a default pickup district, and redeem Green Points from their phone.</p>
+          <p><a class="link" href="signup.html?role=household">Create household account</a></p>
+        </div>
+        <div id="p-collector" role="tabpanel" aria-labelledby="t-collector" class="stack-3" hidden>
+          <p>Waste banks and independent collectors view nearby pickup requests, scan resident QR codes, and log weights even on weak connections.</p>
+          <p><a class="link" href="signup.html?role=collector">Register waste bank partner</a></p>
+        </div>
+        <div id="p-city" role="tabpanel" aria-labelledby="t-city" class="stack-3" hidden>
+          <p>Municipal agencies inspect verified material breakdowns, collector completion rates, and one-click CSV exports per district.</p>
+          <p><a class="link" href="signin.html?role=gov">Open municipal dashboard</a></p>
+        </div>
+      </div>
+      <div class="frame frame--split span-6 start-7">
+        <div class="stage stage--fade-br" id="s-household">
+          <div class="at-rise fit" style="--fit-max:420px;--ax:max(28px, 50% - 210px);--ay:44px;--ay-sm:20px" data-ui-still>
+            <div class="ui ui-panel ui-checks" data-ui="checklist">
+              <div class="ui-checks__head"><div class="ui-title">Household Profile · Coblong</div><span class="ui-spacer"></span><div class="ui-meta" data-checks-count>4,280 pts</div></div>
+              <div class="ui-checks__bar"><i data-checks-bar style="--k:0.85"></i></div>
+              <ul class="ui-checks__list">
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pin PWA shortcut to phone home screen</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Scan 2 waste categories this week</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Pickup #GX-408 verified via QR</span></li>
+                <li class="ui-check is-done"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Redeem 2,000 points to e-wallet</span></li>
+                <li class="ui-check"><span class="ui-check__box"><svg viewBox="0 0 16 16"><path d="m4.5 8.2 2.3 2.3 4.7-5"/></svg></span><span class="ui-check__label">Drop off dry cardboard Saturday</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="stage stage--fade-br" id="s-collector" hidden>
+          <div class="at-corner to-edge" style="--ax:40px;--ay:44px;--ay-sm:20px" data-ui-still>
+            <div class="ui ui-notify" data-ui="notify">
+              <ul class="ui-notify__list" data-notify-list>
+                <li class="ui-note"><span class="ui-agent ui-note__av" aria-hidden="true"></span><span class="ui-note__text"><span class="ui-note__title">Scale weight queued offline<time>synced</time></span><span class="ui-note__body">#GX-409 · 6.8 kg Cardboard · +1,496 pts</span></span></li>
+                <li class="ui-note"><span class="ui-avatar ui-note__av" data-tone="1">DW</span><span class="ui-note__text"><span class="ui-note__title">Pickup request 600 m away<time>10:30</time></span><span class="ui-note__body">Aluminum cans &amp; clean PET bottles</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+        <div class="stage stage--fade-br" id="s-city" hidden>
+          <div class="at-corner to-edge" style="--ax:40px;--ay:44px;--ay-sm:20px" data-ui-still>
+            <div class="ui ui-panel ui-stat" data-ui="stat" data-from="78" data-to="92" data-suffix="%" data-ui-opts='{"fill":true}'>
+              <div class="ui-stat__head">
+                <div class="ui-stat__top"><span class="ui-stat__label">Scheduled → QR completed</span><span class="ui-stat__range">By district</span></div>
+                <div class="ui-stat__line"><span class="ui-stat__num" data-stat-num>92%</span><span class="ui-chip ui-chip--plain ui-stat__delta">CSV export</span></div>
+              </div>
+              <div class="ui-stat__chart">
+                <svg class="ui-stat__svg" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true">
+                  <path class="ui-stat__grid" d="M0 30.5H400M0 60.5H400M0 90.5H400"/>
+                  <path class="ui-stat__cover" fill-rule="evenodd" d=""/>
+                  <g class="ui-stat__bars"><rect rx="3" x="0.00" y="42" width="44" height="78"/><rect rx="3" x="58" y="34" width="44" height="86"/><rect rx="3" x="116" y="28" width="44" height="92"/><rect rx="3" x="174" y="31" width="44" height="89"/><rect rx="3" x="232" y="22" width="44" height="98"/><rect rx="3" x="290" y="18" width="44" height="102"/><rect rx="3" x="348" y="14" width="44" height="106"/></g>
+                </svg>
+                <div class="ui-stat__axis" aria-hidden="true"><span>Coblong</span><span>Cicendo</span><span>Lengkong</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 8: CALM FAQ SECTION (open answers, no accordion) -->
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid">
+      <div class="span-5 stack-4">
+        <div class="section-head">
+          <h2 id="faq-h">Questions about GreenExchange</h2>
+          <p>How camera scanning, collector weigh-ins, and reward payouts work during the pilot phase.</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center" aria-label="MVP technology stack">
+          <span class="ic-chip"><span class="ic-tile"><img data-icon="nextjs" src="assets/icons/nextjs.svg" alt="Next.js PWA" width="24" height="24" loading="lazy" decoding="async"></span>Next.js PWA</span>
+          <span class="ic-chip"><span class="ic-tile"><img data-icon="firebase" src="assets/icons/firebase.svg" alt="Firebase" width="24" height="24" loading="lazy" decoding="async"></span>Firebase</span>
+          <span class="ic-chip"><span class="ic-tile"><img data-icon="gemini" src="assets/icons/gemini.svg" alt="Gemini API" width="24" height="24" loading="lazy" decoding="async"></span>Gemini API</span>
+          <span class="ic-chip"><span class="ic-tile"><img data-icon="google-maps" src="assets/icons/google-maps.svg" alt="Google Maps" width="24" height="24" loading="lazy" decoding="async"></span>Google Maps</span>
+        </div>
+        <p class="t-small">¹ The 34 million ton annual waste figure reflects the PRD background; consult primary SIPSN–KLHK datasets for official reporting.</p>
+      </div>
+      <div class="faq span-6 start-7">
+        <div class="faq__item">
+          <h3>Do households need to install a mobile app?</h3>
+          <p>No. GreenExchange runs as a Progressive Web App in any phone or desktop browser and pins directly to your home screen.</p>
+        </div>
+        <div class="faq__item">
+          <h3>What happens when AI confidence on a photo is low?</h3>
+          <p>Select the waste category manually before booking. Manual correction stays open whenever items are mixed or obscured.</p>
+        </div>
+        <div class="faq__item">
+          <h3>When do household incentives post to my balance?</h3>
+          <p>Points calculate automatically from actual scale weight right after the collector scans your single-use QR ticket.</p>
+        </div>
+        <div class="faq__item">
+          <h3>Can GreenExchange collectors log weights offline?</h3>
+          <p>Yes. Weigh-in entries save locally on the device during weak signal and sync once connectivity returns.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SCREEN 9: FOOTER.CLOSING (close-word + footer-columns) -->
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--word">
+      <div class="section-head--split">
+        <div>
+          <h2 id="close-h">Sort household recycling this week</h2>
+          <p class="t-lead">Free accounts for urban households, community waste banks, and independent collectors.</p>
+        </div>
+        <a class="btn btn--primary" href="signup.html">Start recycling<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      </div>
+      <p class="close__word" aria-hidden="true">GreenExchange</p>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="arc" aria-hidden="true"></span>GreenExchange</a>
+          <p class="footer__lede">Household recycling incentives for urban neighborhoods.</p>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Product</h3>
+          <ul>
+            <li><a href="#platform">AI scanner</a></li>
+            <li><a href="#flow">Collector map</a></li>
+            <li><a href="#features">Green Points</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Roles</h3>
+          <ul>
+            <li><a href="#roles">Households</a></li>
+            <li><a href="#roles">Waste banks</a></li>
+            <li><a href="#roles">Municipalities</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Account</h3>
+          <ul>
+            <li><a href="signin.html">Sign in</a></li>
+            <li><a href="signup.html">Create account</a></li>
+            <li><a href="app.html">Web workspace</a></li>
+          </ul>
+        </div>
+        <div class="span-2 footer__col">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="#faq">Common questions</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="terms.html">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 GreenExchange</span>
+        <div class="socials"></div>
+        <span class="t-small">Third-party product names and logos are trademarks of their respective owners.</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick action">
+  <a class="btn btn--primary" href="signup.html">Start recycling<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+</nav>
+
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+<script type="module" src="assets/diagrams/mount.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http') && location.hostname !== '127.0.0.1') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

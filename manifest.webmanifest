@@ -1,0 +1,19 @@
+{
+  "name": "GreenExchange — Household Recycling Incentive Platform",
+  "short_name": "GreenExchange",
+  "description": "Scan household recyclables with AI, book pickups with nearby waste banks, and redeem verified Green Points for e-wallets or utility bills.",
+  "lang": "en",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7f1ec",
+  "theme_color": "#0f2f24",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

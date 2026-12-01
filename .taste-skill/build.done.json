@@ -1,0 +1,11 @@
+{
+ "page": "index.html",
+ "url": null,
+ "root": null,
+ "kind": "software",
+ "category": "Household recycling incentive platform",
+ "primary": "Start recycling",
+ "rounds": 3,
+ "start": "2026-11-30T10:38:36.155Z",
+ "by": "gate.mjs --start"
+}

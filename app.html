@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GreenExchange Workspace — AI Scanner, Collector Map &amp; Green Points</title>
+<meta name="description" content="Responsive GreenExchange web app to scan recyclables, book waste bank pickups, verify single-use QR tickets, and redeem Green Points.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f2f24">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="app-header__bar">
+    <a class="app-logo" href="index.html">
+      <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <rect width="32" height="32" rx="7" fill="#1f4d3a"/>
+        <path d="M8 21a9 9 0 0 1 15-7.5" stroke="#9fc3b2" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M24 11a9 9 0 0 1-15 7.5" stroke="#e7f1ec" stroke-width="2.8" stroke-linecap="round"/>
+      </svg>
+      GreenExchange
+    </a>
+
+    <div class="role-switcher" role="tablist" aria-label="Select PRD role workspace">
+      <button type="button" class="role-pill" role="tab" data-role-btn="household" aria-selected="true">Household</button>
+      <button type="button" class="role-pill" role="tab" data-role-btn="collector" aria-selected="false">Collector / Waste Bank</button>
+      <button type="button" class="role-pill" role="tab" data-role-btn="gov" aria-selected="false">Partner &amp; Municipality</button>
+    </div>
+
+    <div class="user-meta">
+      <div class="user-meta__info">
+        <strong id="header-user-name">Rina Nuryanti</strong>
+        <span id="header-user-district">Coblong, Bandung</span>
+      </div>
+      <button type="button" id="btn-signout" class="btn-outline-light">Sign out</button>
+    </div>
+  </div>
+</header>
+
+<main class="app-wrap">
+
+  <!-- ==================== 1. HOUSEHOLD VIEW (FR-2, FR-3, FR-5) ==================== -->
+  <section id="view-household" class="view-panel" aria-label="Household Workspace">
+    <div class="summary-row">
+      <div class="metric-card metric-card--accent">
+        <span class="metric-card__label">Active Green Points Balance</span>
+        <strong class="metric-card__val" id="hh-points">4,280 pts</strong>
+        <span class="metric-card__sub" id="hh-idr-eq">Approx. IDR 42,800 redemption value</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-card__label">Total QR-Verified Weight</span>
+        <strong class="metric-card__val" id="hh-total-kg">17.6 kg</strong>
+        <span class="metric-card__sub">Logged without paper passbooks</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-card__label">Pickups Awaiting Weigh-In</span>
+        <strong class="metric-card__val" id="hh-active-tx">2 bookings</strong>
+        <span class="metric-card__sub">Ready for collector QR scan</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-card__label">Default Nearby Hub</span>
+        <strong class="metric-card__val" style="font-size:21px">Citarum Hub</strong>
+        <span class="metric-card__sub">0.6 km from your district</span>
+      </div>
+    </div>
+
+    <div class="subtabs" role="tablist" aria-label="Household main navigation">
+      <button type="button" class="subtab" role="tab" data-subtab="scan" aria-selected="true">1. AI Scan &amp; Classify (FR-2)</button>
+      <button type="button" class="subtab" role="tab" data-subtab="map" aria-selected="false">2. Collector Map &amp; Booking (FR-3)</button>
+      <button type="button" class="subtab" role="tab" data-subtab="wallet" aria-selected="false">3. Wallet &amp; Redeem (FR-5)</button>
+    </div>
+
+    <!-- SUBTAB 1: AI SCANNER -->
+    <div id="sub-scan" class="ws-grid">
+      <div class="ws-card">
+        <div>
+          <h2>AI household waste scanner</h2>
+          <p>Open your browser camera (<code>getUserMedia</code>), upload a photo from your gallery, or test a preset waste sample below.</p>
+        </div>
+
+        <div class="scan-stage">
+          <video id="camera-video" autoplay playsinline muted hidden></video>
+          <img id="scan-preview-img" alt="Preview of uploaded waste photo" hidden>
+          <p id="scan-placeholder" style="color:#9fc3b2;max-width:36ch">Point your camera at sorted recyclables or pick a sample material below to inspect sorting tips and estimated points.</p>
+        </div>
+
+        <div class="scan-actions">
+          <button type="button" id="btn-camera" class="btn-primary">Open Browser Camera</button>
+          <label for="waste-file-input" class="btn-secondary" style="cursor:pointer">Upload Waste Photo</label>
+          <input id="waste-file-input" type="file" accept="image/*" class="visually-hidden">
+        </div>
+
+        <div class="ctrl-group">
+          <label>Quick sample presets (including low-confidence fallback):</label>
+          <div class="preset-strip">
+            <button type="button" class="preset-chip is-active" data-preset="pet">PET Plastic Bottles</button>
+            <button type="button" class="preset-chip" data-preset="cardboard">Folded Cardboard</button>
+            <button type="button" class="preset-chip" data-preset="aluminum">Aluminum Cans</button>
+            <button type="button" class="preset-chip" data-preset="glass">Glass Bottles</button>
+            <button type="button" class="preset-chip" data-preset="b3">Mixed / E-Waste (Low Confidence)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ws-card">
+        <div>
+          <span id="ai-conf-badge" class="ai-badge">Gemini Vision Simulation · 94% Confidence</span>
+          <h2 id="ai-detected-name" style="margin-top:10px">Clear PET Plastic</h2>
+          <p id="ai-rate-label">400 Green Points / kg</p>
+        </div>
+
+        <div id="low-conf-alert" class="fallback-notice" hidden>
+          AI confidence is low because items appear mixed or partially covered. Confirm or adjust the material category manually below (PRD FR-2 mitigation).
+        </div>
+
+        <div class="ctrl-group">
+          <label for="manual-category">Material category (manual override always open)</label>
+          <select id="manual-category" class="ctrl-select">
+            <option value="pet">Clear PET Plastic (400 pts/kg)</option>
+            <option value="cardboard">Dry Cardboard &amp; Paper (220 pts/kg)</option>
+            <option value="aluminum">Aluminum Cans &amp; Metal (650 pts/kg)</option>
+            <option value="glass">Clear Glass Bottles &amp; Jars (180 pts/kg)</option>
+            <option value="organic">Sorted Kitchen Organics (90 pts/kg)</option>
+            <option value="b3">Small Electronics &amp; Batteries (310 pts/kg)</option>
+          </select>
+        </div>
+
+        <div class="ctrl-group">
+          <label for="scan-est-kg">Estimated batch weight (kg)</label>
+          <input type="number" id="scan-est-kg" class="ctrl-input" min="0.5" max="100" step="0.5" value="4.2">
+        </div>
+
+        <div>
+          <strong style="font-size:14px;display:block;margin-bottom:6px">Prep checklist before collector weigh-in:</strong>
+          <ul id="ai-tips-list" class="tips-list"></ul>
+        </div>
+
+        <div style="padding:14px 16px;border-radius:10px;background:var(--gx-surface);display:flex;justify-content:space-between;align-items:center">
+          <span style="font-size:14px;font-weight:600">Estimated payout</span>
+          <strong id="ai-est-points" style="font-family:var(--font-mono);font-size:18px;color:var(--gx-moss)">+1,680 Green Points</strong>
+        </div>
+
+        <button type="button" id="btn-to-booking" class="btn-primary">Continue to collector map &amp; slot</button>
+      </div>
+    </div>
+
+    <!-- SUBTAB 2: INTERACTIVE MAP & PICKUP BOOKING -->
+    <div id="sub-map" class="ws-grid" hidden>
+      <div class="ws-card">
+        <div>
+          <h2>Nearby active waste banks &amp; collectors</h2>
+          <p>Click a pin on the pilot neighborhood map or choose a unit from the list below.</p>
+        </div>
+
+        <div class="map-canvas">
+          <svg class="map-svg" viewBox="0 0 520 260" role="img" aria-label="Interactive map of waste banks and collectors around Coblong, Bandung">
+            <rect width="520" height="260" fill="#d8e6de"/>
+            <!-- River & green park blocks -->
+            <path d="M0 44 Q 150 90, 250 140 T 520 215" fill="none" stroke="#9fc3b2" stroke-width="14" stroke-linecap="round"/>
+            <rect x="36" y="28" width="96" height="62" rx="10" fill="#c4d9cd"/>
+            <rect x="372" y="34" width="118" height="72" rx="10" fill="#c4d9cd"/>
+            <!-- Neighborhood road grid -->
+            <path d="M0 125 H520 M0 195 H520 M112 0 V260 M270 0 V260 M420 0 V260" stroke="#f2f7f4" stroke-width="5"/>
+            <!-- User home marker -->
+            <circle cx="215" cy="145" r="7" fill="#4f8f75" stroke="#ffffff" stroke-width="2"/>
+            <text x="215" y="166" text-anchor="middle" fill="#0f2f24" font-size="10.5" font-weight="700">Your Home</text>
+            <!-- Dynamic Hub Pins -->
+            <g id="map-pins-group"></g>
+          </svg>
+        </div>
+
+        <div id="hub-list" class="hub-list"></div>
+      </div>
+
+      <div class="ws-card">
+        <div>
+          <h2>Schedule a pickup or drop-off</h2>
+          <p>Issues a single-use transaction QR code to prevent duplicate claims during collector weigh-in.</p>
+        </div>
+
+        <form id="booking-form" style="display:grid;gap:14px">
+          <div class="ctrl-group">
+            <label for="selected-hub-label">Selected waste bank / collector</label>
+            <input type="text" id="selected-hub-label" class="ctrl-input" readonly value="Citarum Waste Bank (0.6 km)">
+          </div>
+
+          <div class="ctrl-group">
+            <label for="book-mode">Handoff method</label>
+            <select id="book-mode" class="ctrl-select">
+              <option value="Pickup">Home pickup (Collector route)</option>
+              <option value="Drop-off">Self drop-off at hub</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="book-slot">Preferred time window</label>
+            <select id="book-slot" class="ctrl-select">
+              <option value="Tomorrow, 09:00–11:00">Tomorrow morning, 09:00–11:00 (Est. 25 min)</option>
+              <option value="Tomorrow, 14:00–16:00">Tomorrow afternoon, 14:00–16:00 (Est. 30 min)</option>
+              <option value="Saturday, 08:00–12:00">Saturday Clean Drive, 08:00–12:00</option>
+            </select>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1.4fr 0.6fr;gap:10px">
+            <div class="ctrl-group">
+              <label for="book-material">Material category</label>
+              <select id="book-material" class="ctrl-select">
+                <option value="pet">Clear PET Plastic</option>
+                <option value="cardboard">Dry Cardboard &amp; Paper</option>
+                <option value="aluminum">Aluminum Cans</option>
+                <option value="glass">Clear Glass Bottles</option>
+                <option value="organic">Sorted Organics</option>
+                <option value="b3">Electronics / E-Waste</option>
+              </select>
+            </div>
+            <div class="ctrl-group">
+              <label for="book-kg">Est. weight (kg)</label>
+              <input type="number" id="book-kg" class="ctrl-input" min="0.5" max="100" step="0.5" value="4.2" required>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Book slot &amp; generate QR ticket</button>
+          <p id="booking-status" role="status" style="font-size:14px;color:var(--gx-moss);font-weight:600"></p>
+        </form>
+
+        <div class="qr-ticket">
+          <div class="qr-box" id="qr-svg-holder"></div>
+          <div style="display:grid;gap:4px">
+            <span style="font-size:12px;color:#9fc3b2;font-family:var(--font-mono)">TRANSACTION VERIFICATION TICKET (FR-4)</span>
+            <strong id="qr-code-title" style="font-size:17px">QR Code #GX-408 · Completed</strong>
+            <span id="qr-code-meta" style="font-size:13.5px;color:#e7f1ec">Show this QR code when the collector weighs your bag.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBTAB 3: WALLET & REDEMPTION -->
+    <div id="sub-wallet" class="ws-grid" hidden>
+      <div class="ws-card">
+        <div>
+          <h2>Green Points reward catalog</h2>
+          <p>Trade verified weigh-in points for e-wallet payouts, local grocery vouchers, or utility bill credits.</p>
+        </div>
+        <p id="redeem-msg" role="status" style="font-size:14px;font-weight:600;color:var(--gx-moss)"></p>
+        <div id="reward-catalog" class="catalog-grid"></div>
+      </div>
+
+      <div class="ws-card">
+        <div>
+          <h2>Points earned &amp; redeemed ledger</h2>
+          <p>Every credit entry records the QR ticket ID and verified scale weight multiplier.</p>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>ID &amp; Time</th>
+                <th>Transaction Details</th>
+                <th>Points</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="ledger-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. COLLECTOR / WASTE BANK VIEW (FR-4) ==================== -->
+  <section id="view-collector" class="view-panel" aria-label="Collector and Waste Bank Workspace" hidden>
+    <div id="collector-offline-banner" class="offline-banner" style="margin-bottom:20px" hidden>
+      <span id="offline-count-label">Offline mode active.</span>
+      <button type="button" id="btn-sync-offline" class="btn-primary" style="min-height:38px;padding:6px 14px">Sync Queued Weigh-Ins</button>
+    </div>
+
+    <div class="ws-grid">
+      <div class="ws-card">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap">
+          <div>
+            <h2>Record actual weight &amp; scan QR</h2>
+            <p>Field weigh-in tool for waste bank staff and independent collectors (FR-4).</p>
+          </div>
+          <label style="display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;background:var(--gx-surface);padding:8px 12px;border-radius:8px;cursor:pointer">
+            <input type="checkbox" id="col-offline-toggle" style="accent-color:#1f4d3a;width:16px;height:16px">
+            Simulate Weak Signal / Offline
+          </label>
+        </div>
+
+        <form id="collector-form" style="display:grid;gap:14px">
+          <div class="ctrl-group">
+            <label for="col-tx-select">Select or scan resident QR ticket</label>
+            <select id="col-tx-select" class="ctrl-select"></select>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="col-material">Verify material stream on site</label>
+            <select id="col-material" class="ctrl-select">
+              <option value="pet">Clear PET Plastic (400 pts/kg)</option>
+              <option value="cardboard">Dry Cardboard &amp; Paper (220 pts/kg)</option>
+              <option value="aluminum">Aluminum Cans (650 pts/kg)</option>
+              <option value="glass">Clear Glass Bottles (180 pts/kg)</option>
+              <option value="organic">Sorted Organics (90 pts/kg)</option>
+              <option value="b3">Electronics / E-Waste (310 pts/kg)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="col-actual-kg">Actual digital scale weight (kg)</label>
+            <input type="number" id="col-actual-kg" class="ctrl-input" min="0.2" max="200" step="0.1" value="6.8" required>
+          </div>
+
+          <button type="submit" class="btn-primary">Confirm weight &amp; issue Green Points</button>
+          <p id="collector-msg" role="status" style="font-size:14px;font-weight:600;color:var(--gx-moss)"></p>
+        </form>
+      </div>
+
+      <div class="ws-card">
+        <div>
+          <h2>Active pickup &amp; drop-off queue</h2>
+          <p>Lifecycle flow: <code>Scheduled → Confirmed → Completed</code>.</p>
+        </div>
+        <div class="data-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>QR</th>
+                <th>Resident &amp; Slot</th>
+                <th>Material</th>
+                <th>Weight</th>
+                <th>Points</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="collector-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. PARTNER & MUNICIPALITY DASHBOARD (FR-6) ==================== -->
+  <section id="view-gov" class="view-panel" aria-label="Partner and Municipality Dashboard" hidden>
+    <div class="summary-row">
+      <div class="metric-card metric-card--accent">
+        <span class="metric-card__label">Verified Weight (Last 30 Days)</span>
+        <strong class="metric-card__val" id="gov-total-kg">1,840 kg</strong>
+        <span class="metric-card__sub">Across 6 pilot districts</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-card__label">Active Sorting Households</span>
+        <strong class="metric-card__val">412 HH</strong>
+        <span class="metric-card__sub">74% first-scan activation rate</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-card__label">Repeat Transaction Retention</span>
+        <strong class="metric-card__val">68%</strong>
+        <span class="metric-card__sub">2+ verified handoffs in 30 days</span>
+      </div>
+      <div class="metric-card">
+        <span class="metric-card__label">Collector Completion Rate</span>
+        <strong class="metric-card__val" id="gov-completion">92%</strong>
+        <span class="metric-card__sub">Scheduled through QR completion</span>
+      </div>
+    </div>
+
+    <div class="ws-grid">
+      <div class="ws-card">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap">
+          <div>
+            <h2>Collected waste volume by district</h2>
+            <p>QR-verified tonnage aggregated across active waste banks and independent collectors.</p>
+          </div>
+          <button type="button" id="btn-export-csv" class="btn-primary" style="min-height:40px;padding:8px 14px;font-size:13.5px">Export CSV Report</button>
+        </div>
+        <p id="csv-status" role="status" style="font-size:13.5px;font-weight:600;color:var(--gx-moss)"></p>
+        <div id="gov-district-bars" class="bar-rows"></div>
+      </div>
+
+      <div class="ws-card">
+        <div>
+          <h2>Verified recyclable stream breakdown</h2>
+          <p>Baseline composition data for municipal waste planning and recycling partners.</p>
+        </div>
+        <div id="gov-material-bars" class="bar-rows"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script type="module" src="js/app.js"></script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

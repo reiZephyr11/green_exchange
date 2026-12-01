@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GreenExchange: privacy policy for location and transaction records</title>
+<meta name="description" content="How GreenExchange encrypts pickup districts, uploaded waste photos, and household Green Points ledgers.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#e7f1ec">
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<style>
+:root {
+  --p-bg: #e7f1ec; --p-surface: #dbe8e1; --p-ink: #0f2f24; --p-muted: #355a4a;
+  --p-accent: #1f4d3a; --p-accent-ink: #e7f1ec; --p-action: #1f4d3a; --p-action-ink: #e7f1ec;
+  --p-inv-bg: #0f2f24; --p-inv-surface: #1d3b30; --p-inv-ink: #e7f1ec; --p-inv-muted: #96a89f;
+  --p-inv-accent: #e7f1ec; --p-inv-accent-ink: #0f2f24; --p-inv-action: #e7f1ec; --p-inv-action-ink: #0f2f24;
+  --font-display: "Urbanist", system-ui, sans-serif;
+  --font-text: "Urbanist", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+}
+.legal-doc { max-width: 68ch; padding: 120px 0 80px; display: grid; gap: 24px; }
+.legal-doc h1 { font-size: clamp(32px, 4vw, 52px); line-height: 1.06; letter-spacing: var(--display-tracking); }
+.legal-doc h2 { font-size: 22px; margin-top: 16px; }
+.legal-doc p, .legal-doc li { font-size: 16px; line-height: 1.65; color: var(--ink); }
+.legal-doc ul { padding-left: 20px; display: grid; gap: 8px; }
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to main content</a>
+    <a class="nav__logo" href="index.html"><span class="mark" data-mark="arc" aria-hidden="true"></span>GreenExchange</a>
+    <div class="nav__actions">
+      <a class="nav__link" href="signin.html">Sign in</a>
+      <a class="btn btn--primary" href="signup.html">Start recycling<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+  </div>
+</header>
+<main id="top">
+  <div class="wrap">
+    <article class="legal-doc">
+      <p class="t-label muted">Updated 2026</p>
+      <h1>GreenExchange privacy policy</h1>
+      <p>GreenExchange processes account credentials, uploaded waste photos, pickup districts, and verified scale records to operate the household recycling incentive loop.</p>
+      <h2>Information we store</h2>
+      <ul>
+        <li>Basic account details (name, email address or phone number, and selected account role).</li>
+        <li>Your default pickup district solely to match nearby active waste banks and independent collectors.</li>
+        <li>Uploaded waste photos for material classification alongside single-use QR transaction records.</li>
+      </ul>
+      <h2>Encryption and role-based access</h2>
+      <p>All location and transaction payloads are encrypted in transit. Partner waste bank and municipal agency dashboards enforce role-based access and expose aggregated district totals without publishing individual residential street addresses.</p>
+      <p><a class="link" href="index.html">Back to home page</a></p>
+    </article>
+  </div>
+</main>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>
